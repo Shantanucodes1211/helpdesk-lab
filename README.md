@@ -4,7 +4,6 @@ I'm going for IT support jobs and wanted somewhere to practise, so this is a pre
 
 Seven of those tickets are about things that really are broken. Amira's account is locked, Clara can't open the Finance folder, and someone in Sales can read HR files. You can't close one of these until you've fixed it, because the website checks first.
 
-I built it with help from AI.
 
 ![The ticket list](docs/images/tickets.png)
 
