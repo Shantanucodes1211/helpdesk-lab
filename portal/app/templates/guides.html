@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Guides{% endblock %}
+{% block main %}<h1>Guides</h1>
+<form class="inline search" role="search"><input type="search" name="q" value="{{ q }}" aria-label="Search guides" placeholder="For example: printer"><button class="quiet">Search</button></form>
+<div class="sheet">{% for a in guides %}<p><a href="{{ url_for('.show', slug=a.slug) }}">{{ a.title }}</a></p>{% else %}<p>No guide mentions “{{ q }}”.</p>{% endfor %}</div>{% endblock %}

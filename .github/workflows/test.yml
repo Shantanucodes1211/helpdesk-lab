@@ -1,0 +1,21 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r portal/requirements.txt pytest
+      - run: PYTHONPATH=. pytest
+        working-directory: portal
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - run: python3 scripts/smoke.py
+      - run: docker compose exec -T portal python - < scripts/check_rights.py
+      - if: failure()
+        run: docker compose logs

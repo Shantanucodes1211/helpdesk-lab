@@ -1,0 +1,34 @@
+name: helpdesk-lab
+
+services:
+  dc:
+    build: ./dc
+    hostname: dc1
+    environment:
+      LAB_PASSWORD: ${LAB_PASSWORD:-Welcome-Lab-1!}
+    volumes:
+      - domain:/var/lib/samba
+      - secrets:/secrets
+    networks:
+      default:
+        aliases: [dc1.corp.lab.test]
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+  portal:
+    build: ./portal
+    depends_on:
+      dc:
+        condition: service_healthy
+    volumes:
+      - tickets:/data
+      - secrets:/secrets:ro
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:${PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  domain:
+  secrets:
+  tickets:

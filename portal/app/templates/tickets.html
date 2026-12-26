@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Tickets{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ 'Tickets' if g.is_tech else 'Your tickets' }}</h1>
+  <a class="button" href="{{ url_for('.new') }}">New ticket</a></div>
+<nav class="tabs" aria-label="Ticket lists">
+  {% for key, text in ([('active','Active'),('mine','Assigned to me'),('resolved','Resolved')] if g.is_tech else [('active','Active'),('resolved','Resolved')]) %}
+  <a href="{{ url_for('.index', view=key) }}" {% if view == key %}aria-current="page"{% endif %}>{{ text }}</a>{% endfor %}
+</nav>
+<form class="inline search" role="search">
+  <input type="hidden" name="view" value="{{ view }}">
+  <input type="search" name="q" value="{{ q }}" aria-label="Search tickets by words or username" placeholder="Words or username">
+  <button class="quiet">Search</button>
+</form>
+<ul class="tickets">
+{% for t in tickets %}
+  <li class="stub-row">
+    <div class="stub p{{ t.priority }}"><b class="num">{{ t.id }}</b>{{ PRIORITIES[t.priority] }}</div>
+    <div class="stub-body">
+      <div class="what"><a href="{{ url_for('.show', ticket_id=t.id) }}">{{ t.title }}</a>
+        <div class="meta">{{ t.category }}, from {{ t.requester }}{% if t.assignee %}, with {{ t.assignee }}{% endif %}</div></div>
+      <div class="status">{{ STATUSES[t.status] }}<br>
+        {% if t.resolved_at %}<span class="meta">{{ t.resolved_at|ago }}</span>
+        {% elif t.due_at < now() %}<span class="late">Overdue, {{ t.due_at|ago }}</span>
+        {% else %}<span class="meta">Due {{ t.due_at|ago }}</span>{% endif %}</div>
+    </div>
+  </li>
+{% else %}
+  <li class="empty">{% if q %}No tickets match “{{ q }}”.{% elif view == 'resolved' %}Nothing resolved yet.{% elif view == 'mine' %}Nothing assigned to you. Open an active ticket and take it.{% else %}No active tickets. If something isn't working, create one.{% endif %}</li>
+{% endfor %}
+</ul>
+{% endblock %}

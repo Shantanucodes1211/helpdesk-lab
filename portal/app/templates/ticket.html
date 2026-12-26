@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% block title %}Ticket {{ t.id }}: {{ t.title }}{% endblock %}
+{% block main %}
+<div class="stub-row">
+  <div class="stub p{{ t.priority }}"><b class="num">{{ t.id }}</b>{{ PRIORITIES[t.priority] }}</div>
+  <div class="stub-body"><h1 class="what">{{ t.title }}</h1></div>
+</div>
+<div class="split">
+<div>
+  <section class="sheet">
+    <p class="prose">{{ t.description }}</p>
+  </section>
+  {% if t.resolution %}<section class="sheet"><h2 class="good">Resolution</h2><p class="prose">{{ t.resolution }}</p></section>{% endif %}
+  <section class="sheet"><h2>Conversation</h2>
+    {% for n in notes %}<div class="note {{ 'internal' if n.internal }}"><p><b>{{ n.author }}</b> <span class="hint" title="{{ n.created_at|utc }}">{{ n.created_at|ago }}{{ ', only technicians see this' if n.internal }}</span></p><p class="prose">{{ n.body }}</p></div>
+    {% else %}<p class="hint">No replies yet.</p>{% endfor %}
+    <form method="post" action="{{ url_for('.note', ticket_id=t.id) }}">{% include "_csrf.html" %}
+      <div class="field"><label for="body">Reply</label><textarea id="body" name="body" maxlength="4000" required></textarea></div>
+      {% if g.is_tech %}<div class="field"><label class="check"><input type="checkbox" name="internal" value="1">Only show this to technicians</label></div>{% endif %}
+      <button class="quiet">Add reply</button>
+    </form>
+  </section>
+</div>
+<aside>
+  <section class="sheet"><dl>
+    <dt>Status</dt><dd>{{ STATUSES[t.status] }}</dd>
+    <dt>From</dt><dd>{% if g.is_tech %}<a href="{{ url_for('accounts.show', username=t.requester, ticket=t.id) }}">{{ t.requester }}</a>{% else %}{{ t.requester }}{% endif %}</dd>
+    <dt>With</dt><dd>{{ t.assignee or 'Nobody yet' }}</dd>
+    <dt>About</dt><dd>{{ t.category }}</dd>
+    <dt>Opened</dt><dd title="{{ t.created_at|utc }}">{{ t.created_at|ago }}</dd>
+    {% if t.resolved_at %}<dt>Resolved</dt><dd class="{{ 'good' if t.resolved_at <= t.due_at else 'late' }}" title="{{ t.resolved_at|utc }}">{{ t.resolved_at|ago }}, {{ 'on time' if t.resolved_at <= t.due_at else 'late' }}</dd>
+    {% else %}<dt>Due</dt><dd class="{{ 'late' if t.due_at < now() }}" title="{{ t.due_at|utc }}">{{ t.due_at|ago }}</dd>{% endif %}
+  </dl></section>
+  {% if g.is_tech and t.status != 'resolved' %}
+  <section class="sheet"><h2>Work on it</h2>
+    <div class="actions field">
+      {% if t.assignee != g.user %}<form method="post" action="{{ url_for('.take', ticket_id=t.id) }}">{% include "_csrf.html" %}<button>Take ticket</button></form>{% endif %}
+      <a class="button" href="{{ url_for('accounts.index', ticket=t.id) }}">Find an account</a>
+    </div>
+    <form method="post" action="{{ url_for('.update', ticket_id=t.id) }}">{% include "_csrf.html" %}
+      <div class="field"><label for="status">Status</label><select id="status" name="status">{% for k, v in STATUSES.items() if k != 'resolved' %}<option value="{{ k }}" {% if t.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="priority">Priority</label><select id="priority" name="priority">{% for k, v in PRIORITIES.items() %}<option value="{{ k }}" {% if t.priority == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <button class="quiet">Update ticket</button>
+    </form>
+  </section>
+  <section class="sheet"><h2>Resolve</h2>
+    <form method="post" action="{{ url_for('.resolve', ticket_id=t.id) }}">{% include "_csrf.html" %}
+      <div class="field"><label for="resolution">Cause and fix</label><textarea id="resolution" name="resolution" minlength="20" maxlength="4000" required></textarea>
+      <p class="hint">{{ 'The domain is checked first, so fix the problem before you resolve this.' if checked else 'This one has no automatic check. Write down how you would diagnose it.' }}</p></div>
+      <button>Resolve ticket</button>
+    </form>
+  </section>
+  {% elif t.status == 'resolved' %}
+  <form class="sheet" method="post" action="{{ url_for('.reopen', ticket_id=t.id) }}">{% include "_csrf.html" %}<button class="quiet">Reopen ticket</button></form>
+  {% endif %}
+  {% if actions %}<section class="sheet"><h2>Domain changes for this ticket</h2>
+    {% for a in actions %}<p class="note">{{ a.action }}: <b>{{ a.target }}</b>{{ ' (refused)' if a.outcome != 'done' }}<br><span class="hint">{{ a.actor }}, {{ a.at|ago }}</span></p>{% endfor %}</section>{% endif %}
+</aside>
+</div>
+{% endblock %}

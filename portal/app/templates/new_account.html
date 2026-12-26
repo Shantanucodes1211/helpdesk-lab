@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}New account{% endblock %}
+{% block main %}<h1>New account</h1>
+<form class="sheet narrow" method="post">{% include "_csrf.html" %}{% if ticket %}<input type="hidden" name="ticket" value="{{ ticket }}">{% endif %}
+{% for name, text in [('first','First name'),('last','Last name'),('username','Username'),('department','Department'),('title','Job title')] %}
+<div class="field"><label for="{{ name }}">{{ text }}</label><input id="{{ name }}" name="{{ name }}" value="{{ form[name] }}" maxlength="{{ 20 if name == 'username' else 64 }}" {{ 'required' if loop.index < 4 }}></div>{% endfor %}
+<button>Create account</button></form>{% endblock %}

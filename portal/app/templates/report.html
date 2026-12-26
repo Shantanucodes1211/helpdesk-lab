@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Report{% endblock %}
+{% block main %}<h1>Report</h1>
+<section class="sheet"><dl class="totals">
+{% for label, value in [('Resolved', totals.resolved or 0), ('Active', totals.active or 0), ('Overdue', totals.overdue or 0),
+ ('Resolved on time', ('%d%%' % (100 * totals.on_time / totals.resolved)) if totals.resolved else 'None yet'),
+ ('Average time to resolve', ('%.1f h' % (totals.avg_seconds / 3600)) if totals.resolved else 'None yet')] %}
+<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl></section>
+<div class="split"><section class="sheet"><h2>Progress by category</h2><table><thead><tr><th>Category</th><th>Resolved</th><th class="wide"></th></tr></thead>
+{% for c in categories %}<tr><td>{{ c.category }}</td><td class="num">{{ c.resolved }} of {{ c.total }}</td><td><meter min="0" max="{{ c.total }}" value="{{ c.resolved }}" title="{{ c.category }}: {{ c.resolved }} of {{ c.total }} resolved" aria-label="{{ c.category }} resolved">{{ c.resolved }}/{{ c.total }}</meter></td></tr>{% endfor %}</table></section>
+<section class="sheet"><h2>Domain changes made</h2>{% if actions %}<table>{% for a in actions %}<tr><td>{{ a.action }}</td><td class="num">{{ a.n }}</td></tr>{% endfor %}</table>{% else %}<p class="hint">None yet. Changes made in Accounts are counted here.</p>{% endif %}</section></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}{{ u.name }}{% endblock %}
+{% macro act(action, text, kind='quiet', group=None) %}<form method="post" action="{{ url_for('.change', username=u.username, action=action) }}">{% include "_csrf.html" %}{% if ticket %}<input type="hidden" name="ticket" value="{{ ticket }}">{% endif %}{% if group %}<input type="hidden" name="group" value="{{ group }}">{% endif %}<button class="{{ kind }}" {% if group %}aria-label="{{ text }} {{ group }}"{% endif %}>{{ text }}</button></form>{% endmacro %}
+{% block main %}
+<h1>{{ u.name }}</h1>
+{% if ticket %}<p>Changes are recorded on <a href="{{ url_for('tickets.show', ticket_id=ticket) }}">ticket {{ ticket }}</a>.</p>{% endif %}
+{% if password %}<section class="sheet" role="status"><h2>Temporary password</h2><p class="secret">{{ password }}</p>
+<p>Shown only this once. Confirm who you are talking to before you read it out. They must choose their own when they sign in.</p></section>{% endif %}
+<div class="split"><div>
+<section class="sheet"><h2>Sign-in</h2>
+  <p>{% if not u.enabled %}<span class="late">Disabled.</span> Nobody can sign in with this account.{% elif u.locked %}<span class="late">Locked</span> after too many wrong passwords.{% else %}<span class="good">Enabled</span> and not locked.{% endif %}
+  {% if u.password_set_at %}Password set {{ u.password_set_at|ago }}.{% else %}Must choose a new password at next sign-in.{% endif %}</p>
+  <div class="actions">{% if u.locked %}{{ act('unlock', 'Unlock account', '') }}{% endif %}{{ act('reset', 'Reset password') }}
+  {% if u.enabled %}{{ act('disable', 'Disable account', 'danger') }}{% else %}{{ act('enable', 'Enable account', '') }}{% endif %}</div>
+</section>
+<section class="sheet"><h2>Groups</h2><table>
+{% for name in groups %}<tr><td>{{ name }}</td><td>{{ 'Member' if name in u.groups else 'Not a member' }}</td><td>{% if name in u.groups %}{{ act('remove-group', 'Remove', 'danger', name) }}{% else %}{{ act('add-group', 'Add', 'quiet', name) }}{% endif %}</td></tr>{% endfor %}
+</table></section></div>
+<aside><section class="sheet"><dl><dt>Username</dt><dd>{{ u.username }}</dd><dt>Department</dt><dd>{{ u.department or 'Not set' }}</dd><dt>Job title</dt><dd>{{ u.title or 'Not set' }}</dd></dl></section>
+<section class="sheet"><h2>Recent activity</h2>{% for a in history %}<p class="note">{{ a.action }}{{ ' (refused)' if a.outcome != 'done' }}<br><span class="hint" title="{{ a.at|utc }}">{{ a.actor }}, {{ a.at|ago }}{% if a.ticket_id %}, <a href="{{ url_for('tickets.show', ticket_id=a.ticket_id) }}">ticket {{ a.ticket_id }}</a>{% endif %}</span></p>{% else %}<p class="hint">Nothing recorded yet.</p>{% endfor %}</section></aside></div>
+{% endblock %}

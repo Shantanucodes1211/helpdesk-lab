@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}New ticket{% endblock %}
+{% block main %}
+<h1>New ticket</h1>
+<form class="sheet narrow" method="post">{% include "_csrf.html" %}
+  <div class="field"><label for="title">What's wrong, in one line?</label>
+    <input id="title" name="title" maxlength="120" value="{{ form.title or '' }}" required></div>
+  <div class="field"><label for="description">What happens, and since when?</label>
+    <textarea id="description" name="description" maxlength="4000" required>{{ form.description or '' }}</textarea>
+    <p class="hint">Copy any error message exactly. Never include your password.</p></div>
+  <div class="field"><label for="category">What is it about?</label>
+    <select id="category" name="category">{% for c in categories %}<option {% if form.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="impact">How does it affect you?</label>
+    <select id="impact" name="impact">
+      {% for k, v in [('many','Several people are affected, or it may be a security problem'),('blocked',"I can't work"),('slowed','I can work, but slower'),('question','I have a question or a request')] %}
+      <option value="{{ k }}" {% if form.get('impact', 'slowed') == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <button>Send ticket</button>
+</form>
+{% endblock %}

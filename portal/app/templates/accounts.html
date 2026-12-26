@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Accounts{% endblock %}
+{% block main %}
+<div class="head"><h1>Accounts</h1><a class="button" href="{{ url_for('.new', ticket=ticket) }}">New account</a></div>
+{% if ticket %}<p>Changes you make will be recorded on <a href="{{ url_for('tickets.show', ticket_id=ticket) }}">ticket {{ ticket }}</a>.</p>{% endif %}
+<form class="inline search" role="search">{% if ticket %}<input type="hidden" name="ticket" value="{{ ticket }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" aria-label="Search accounts" placeholder="Name, username or department"><button class="quiet">Search</button></form>
+<div class="sheet scroll"><table>
+<thead><tr><th>Name</th><th>Username</th><th>Department</th><th>State</th><th>Groups</th></tr></thead><tbody>
+{% for u in users %}<tr><td><a href="{{ url_for('.show', username=u.username, ticket=ticket) }}">{{ u.name }}</a></td><td>{{ u.username }}</td><td>{{ u.department }}</td>
+<td>{% if not u.enabled %}<span class="late">Disabled</span>{% elif u.locked %}<span class="late">Locked</span>{% elif not u.password_set_at %}Must change password{% else %}OK{% endif %}</td><td>{{ u.groups|join(', ') }}</td></tr>
+{% else %}<tr><td colspan="5">No accounts match “{{ q }}”.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
