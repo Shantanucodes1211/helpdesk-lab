@@ -1,8 +1,9 @@
 # Reset a forgotten password
 
-1. Confirm who you are talking to. Resets are a common target for people pretending to be staff.
-2. Open the account and choose **Reset password**.
-3. Read out the temporary password. Don't send it by email or write it in the ticket.
-4. The person signs in with it and is asked to choose their own.
+Check who's calling before you do anything. Pretending to be staff and asking for a reset is an old trick, and it still works.
 
-**If the new password is refused,** it needs at least 10 characters with upper case, lower case and a number, and it can't be a recent one.
+1. Open the account and click **Reset password**.
+2. Read the temporary password out over the phone. Keep it out of emails and out of the ticket.
+3. Ask them to sign in with it while you wait. They'll be asked to pick their own.
+
+If the new one is refused, it's probably too short or too simple. It needs 10 characters or more, with upper case, lower case and a number. Recently used passwords are refused as well.

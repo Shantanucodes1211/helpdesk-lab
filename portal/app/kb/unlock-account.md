@@ -1,12 +1,12 @@
 # Unlock a locked account
 
-**Signs:** the password is refused even when it's right, usually after several wrong tries.
+People usually call this in as "my password stopped working". Ask whether they've mistyped it a few times. Five wrong tries locks the account.
 
-1. Confirm who you are talking to. Call back on a number from the staff list if you're unsure.
-2. Open the account and check that it says *Locked*. *Disabled* is a different problem with a different cause.
-3. Choose **Unlock account**.
-4. Ask the person to sign in while you're still in touch.
+1. Make sure you're talking to the right person. If you're not certain, call them back on the number in the staff list.
+2. Open their account. It should say Locked. If it says Disabled, stop and find out who disabled it and why.
+3. Click **Unlock account**.
+4. Stay on the phone while they sign in.
 
-**If it locks again soon after,** something is still trying the old password. Check phones with a saved mail password, mapped drives, saved Wi-Fi sign-ins and other computers where they're signed in.
+If it locks again an hour later, some device is probably still trying the old password. It's often a phone with a saved mail password. Mapped drives and other computers they're still signed in to can do it too.
 
-An unlock doesn't change the password. Only reset it if they've forgotten it, or if you suspect someone else was guessing.
+Unlocking leaves the password as it was, so you only need a reset if they've forgotten it or you think someone else was guessing.

@@ -7,35 +7,39 @@ SLA_HOURS = {1: 4, 2: 8, 3: 24, 4: 72}
 # key, requester, category, priority, title, description
 TICKETS = [
     ("lockout", "akhan", "Account", 2, "Locked out after coming back from holiday",
-     "I couldn't remember my password this morning and tried a few. Now it says my account is locked. "
-     "I've remembered it since, so I don't need a new one."),
+     "Back from two weeks off and I couldn't remember my password, so I tried a few. Now it says my "
+     "account is locked. I've remembered it since, so I don't need a new one, I just need to get in."),
     ("forgotten", "bokafor", "Account", 2, "Forgot my password",
-     "I changed desks and lost the note with my password on it. Can I get a new one? I have a client call at 2."),
+     "I moved desks and can't find the note I had my password on (I know, I know). Can I get a new "
+     "one? I've got a client call at 2."),
     ("missing-access", "clindqvist", "Access", 2, "Access denied on the Finance folder",
-     "I moved to the Finance team this week. When I open the Finance share it says access denied. "
-     "My manager Amira Khan has approved this."),
+     "I moved to Finance this week. When I open the Finance share it says access denied. Amira Khan is"
+     " my manager and she's fine with me having it."),
     ("new-starter", "hwilson", "Account", 3, "New starter on Monday: Dan Novak",
-     "Dan Novak joins Sales as a Sales Representative. Please create the account dnovak with access to the "
-     "Sales share and VPN."),
+     "Dan Novak starts in Sales on Monday as a Sales Representative. Can you set up an account for "
+     "him? Username dnovak please. He'll need the Sales share and VPN."),
     ("leaver", "hwilson", "Security", 1, "Elena Garcia leaves today",
-     "Elena Garcia (egarcia) finishes at noon. Please make sure she can't sign in after that, and take her out "
-     "of all access groups. Keep the account, since we may need her files."),
+     "Elena Garcia (egarcia) finishes at noon today. Please make sure she can't sign in after that and"
+     " take her out of all the access groups. Don't delete the account, we may still need her files."),
     ("disabled", "hwilson", "Account", 2, "Felix can't sign in since yesterday's clean-up",
-     "Felix Moreau (fmoreau) says his password is refused. He is definitely still with us. "
-     "Did someone switch off the wrong account?"),
+     "Felix Moreau (fmoreau) says his password gets refused. He definitely still works here! Did "
+     "someone switch off the wrong account?"),
     ("excess-access", "hwilson", "Security", 1, "Someone in Sales can open HR files",
-     "Goro Tanaka told me he can see the HR share. He shouldn't. Please remove that, but leave his Sales access alone."),
+     "Goro Tanaka just told me he can see the HR share. He shouldn't be able to. Please take that "
+     "away, but he still needs the Sales one."),
     ("phishing", "isilva", "Security", 1, "Strange email asking me to confirm my password",
-     "It says my mailbox is full and links to a sign-in page. The address ends in corp-support.example. "
-     "I clicked the link but did not type anything."),
+     "Got an email saying my mailbox is full, with a link to a sign-in page. The address ends in corp-"
+     "support.example. I did click the link, sorry, but I didn't type anything."),
     ("printer", "isilva", "Hardware", 3, "Second-floor printer shows offline",
-     "Nobody on the second floor can print since this morning. The printer is on and its screen looks normal."),
+     "Nobody on the second floor can print since this morning. The printer is on and the screen looks "
+     "normal to me."),
     ("slow-wifi", "bokafor", "Network", 3, "Wi-Fi keeps dropping in the meeting room",
      "Video calls freeze every few minutes in the small meeting room. It's fine at my desk."),
     ("slow-laptop", "gtanaka", "Hardware", 4, "Laptop takes ten minutes to start",
-     "It's been getting slower for weeks. The fan runs all the time as well."),
+     "It's been getting worse for weeks. The fan never stops either. I turn it on and go and make "
+     "coffee."),
     ("vpn", "akhan", "Network", 3, "VPN connects but no shared drives",
-     "From home the VPN says connected, but the shared drives don't open. Websites work."),
+     "Working from home. The VPN says connected but none of the shared drives open. Websites are fine."),
 ]
 
 

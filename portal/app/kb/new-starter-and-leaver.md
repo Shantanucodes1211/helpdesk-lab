@@ -1,14 +1,13 @@
 # Set up a new starter or close a leaver's account
 
-## New starter
+## Someone is starting
 
-1. Get the name, department, job title, start date and approved access from their manager.
-2. Create the account and pass on the temporary password in person or by phone.
-3. Add only the groups that were approved.
+Ask their manager for the name, job title, department and start date, and which folders they need. Create the account, add only those groups, and pass on the temporary password in person or by phone.
 
-## Leaver
+## Someone is leaving
 
-1. Confirm the date and time with HR. Disabling too early is as disruptive as too late.
-2. Disable the account. Don't delete it: their files and mail may still be needed, and a deleted account's permissions can't simply be recreated.
-3. Remove every access group.
-4. Collect the laptop, phone and badge.
+Check the exact time with HR. If you disable the account too early, someone loses their last morning of work.
+
+When it's time, disable the account and take it out of every group. Don't delete it. Someone will want a file from it next month, and you can't simply recreate a deleted account with the same permissions.
+
+Then get the laptop, phone and badge back.

@@ -45,7 +45,7 @@
   <section class="sheet"><h2>Resolve</h2>
     <form method="post" action="{{ url_for('.resolve', ticket_id=t.id) }}">{% include "_csrf.html" %}
       <div class="field"><label for="resolution">Cause and fix</label><textarea id="resolution" name="resolution" minlength="20" maxlength="4000" required></textarea>
-      <p class="hint">{{ 'The domain is checked first, so fix the problem before you resolve this.' if checked else 'This one has no automatic check. Write down how you would diagnose it.' }}</p></div>
+      <p class="hint">{{ 'The domain is checked first, so fix the problem before you resolve this.' if checked else 'This one has no automatic check. Write down how you would track it down.' }}</p></div>
       <button>Resolve ticket</button>
     </form>
   </section>

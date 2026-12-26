@@ -25,7 +25,7 @@
     </div>
   </li>
 {% else %}
-  <li class="empty">{% if q %}No tickets match “{{ q }}”.{% elif view == 'resolved' %}Nothing resolved yet.{% elif view == 'mine' %}Nothing assigned to you. Open an active ticket and take it.{% else %}No active tickets. If something isn't working, create one.{% endif %}</li>
+  <li class="empty">{% if q %}No tickets match “{{ q }}”.{% elif view == 'resolved' %}Nothing resolved yet.{% elif view == 'mine' %}You have no tickets yet. Open one from Active and take it.{% else %}No active tickets right now.{% endif %}</li>
 {% endfor %}
 </ul>
 {% endblock %}

@@ -1,10 +1,8 @@
 # Fix "access denied" on a shared folder
 
-Access comes from group membership, not from settings on each folder.
+You get into a shared folder by being in the right group. Finance uses Finance-Share, HR uses HR-Share and Sales uses Sales-Share.
 
-1. Check who approved it. The folder's owner or the person's manager has to agree.
-2. Open the account and compare its groups with a colleague in the same role.
-3. Add the missing group. Never copy every group from the colleague, because that hands out access nobody asked for.
-4. On Windows, ask the person to sign out and back in. Group changes only take effect at sign-in.
-
-The Finance, HR and Sales folders use the groups **Finance-Share**, **HR-Share** and **Sales-Share**.
+1. Find out who approved the access. It should be their manager or whoever owns the folder.
+2. Open the account and look at the groups. Comparing with a colleague who does the same job helps.
+3. Add the group that's missing. Don't copy everything the colleague has, or you'll give away access nobody asked for.
+4. On Windows, have them sign out and back in. The change doesn't show up until they do.

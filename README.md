@@ -1,12 +1,16 @@
 # Help desk lab
 
-A small company IT environment that runs on one computer: a real Active Directory domain, a help desk portal, and twelve support tickets to work through. Seven of them are faults planted in the domain, and a ticket can't be resolved until the domain shows it's fixed.
+I'm going for IT support jobs and wanted somewhere to practise, so this is a pretend company that runs on one computer. It has staff accounts, shared folders and a help desk website with twelve tickets waiting.
 
-![Ticket list](docs/images/tickets.png)
+Seven of those tickets are about things that really are broken. Amira's account is locked, Clara can't open the Finance folder, and someone in Sales can read HR files. You can't close one of these until you've fixed it, because the website checks first.
 
-## Run it
+I built it with help from AI.
 
-You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows or Mac) or Docker Engine with Compose (Linux).
+![The ticket list](docs/images/tickets.png)
+
+## Running it
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) first (on Linux, Docker Engine with Compose is fine). Then:
 
 ```bash
 git clone REPO_URL
@@ -14,82 +18,70 @@ cd helpdesk-lab
 docker compose up -d --build --wait
 ```
 
-The first start downloads and builds everything, so give it a few minutes. Then open <http://localhost:8080>.
+It takes a few minutes the first time. When it's done, go to <http://localhost:8080> and sign in as `tech` with the password `Welcome-Lab-1!`. To see what an ordinary employee sees, sign in as `hwilson` with the same password.
 
-| Sign in as | Username | Password |
-|---|---|---|
-| Technician | `tech` | `Welcome-Lab-1!` |
-| Employee | `hwilson` | `Welcome-Lab-1!` |
-
-Stop it and keep your work:
+To stop it without losing your work:
 
 ```bash
 docker compose down
 ```
 
-Start over with every fault back in place (this deletes your tickets):
+To wipe everything and break it all again:
 
 ```bash
 docker compose down -v
 ```
 
-If port 8080 is taken, copy `.env.example` to `.env` and change `PORT`.
-
-## What you can do
-
-- **Tickets:** priorities, due times, assignment, replies, technician-only notes and written resolutions
-- **Accounts:** unlock, reset passwords, create, enable, disable, and change group membership in Active Directory
-- **Guides:** eight troubleshooting articles
-- **Report:** tickets resolved, resolved on time, and every kind of domain change made
-
-![A ticket that is not fixed yet](docs/images/ticket.png)
+If something else is already using port 8080, copy `.env.example` to `.env` and change `PORT`.
 
 ## The tickets
 
-| Ticket | Skill | Checked in the domain |
-|---|---|---|
-| 1. Locked out after holiday | Account lockout | Yes |
-| 2. Forgot my password | Reset with forced change | Yes |
-| 3. Access denied on Finance | Group-based access | Yes |
-| 4. New starter | Onboarding | Yes |
-| 5. Employee leaves today | Offboarding | Yes |
-| 6. Can't sign in after a clean-up | Disabled or locked? | Yes |
-| 7. Sales can open HR files | Least privilege | Yes |
-| 8 to 12. Phishing, printer, Wi-Fi, slow laptop, VPN | Written diagnosis | No |
+1. Amira is locked out after a holiday
+2. Ben forgot his password
+3. Clara gets "access denied" on the Finance folder
+4. Dan starts on Monday and needs an account
+5. Elena leaves today
+6. Felix can't sign in after someone's clean-up
+7. Goro in Sales can open HR files
+8. A strange email asks Ines for a password
+9. The second-floor printer is offline
+10. The meeting room Wi-Fi keeps dropping
+11. Goro's laptop takes ten minutes to start
+12. The VPN connects but the shared drives don't open
 
-Tickets 8 to 12 describe problems a container can't have. They're for practising how to write up a diagnosis.
+The website checks 1 to 7 before it lets you close them. It can't check the rest, since there's no real printer or Wi-Fi in here. Those are for practising how you'd find the problem and write it up.
 
-## See the access change for yourself
+![Trying to close a ticket too early](docs/images/ticket.png)
 
-The Finance, HR and Sales file shares are real too. Before you fix ticket 3 this is refused, and afterwards it prints a welcome message:
+There are eight short guides on the website if you get stuck. The Report page keeps count of what you've done.
+
+## Checking a fix by hand
+
+The shared folders work too. Try this before you fix ticket 3 and you'll be refused. Try it again afterwards and you'll get a welcome message.
 
 ```bash
 docker compose exec dc smbclient //localhost/Finance -U 'CORP\clindqvist%Welcome-Lab-1!' -c 'get welcome.txt -'
 ```
 
-You can also inspect the domain from the command line:
+You can look up any account from the command line as well:
 
 ```bash
 docker compose exec dc samba-tool user show akhan
 ```
 
-## How it fits together
+## How it works
 
-```
-Browser ──> portal (Python, Flask, SQLite) ──LDAPS──> dc (Samba Active Directory)
-  localhost only                                       corp.lab.test, file shares
-```
+There are two containers. One runs Samba as an Active Directory domain controller and holds the accounts and shared folders. The other is the website, written in Python with Flask and SQLite, which talks to the first over an encrypted connection.
 
-- The domain controller is Samba, which speaks the same protocols as Windows Server. It isn't Windows, so there is no Group Policy editor or Server Manager here.
-- The portal's service account can change staff accounts and access groups, and nothing else. The built-in *Account Operators* group was too broad: on Samba, its members could reset the domain administrator's password. `scripts/check_rights.py` proves that this is blocked.
-- The portal checks the domain controller's certificate on every connection.
-- Temporary passwords are shown once and never stored or logged. Account changes are recorded with who made them and for which ticket.
+Samba isn't Windows Server, so you won't find Server Manager or the Group Policy editor here. Accounts, groups, lockouts and password rules behave much as they do on Windows.
 
-This is a training lab with a published password. It only listens on your own computer. Don't put it on the internet.
+One surprise was the *Account Operators* group. It's the usual choice for help desk rights, but on Samba its members can reset the domain administrator's password. The website uses an account that can only change staff accounts and access groups, and `scripts/check_rights.py` tests that it can't do more.
 
-## Windows Server script
+Please don't put this on the internet. The password is written on this page, and the lab is set up to be reachable only from your own computer.
 
-`powershell/New-LabUsers.ps1` creates accounts from a CSV file on a Windows domain controller, or a PC with the Active Directory tools. Preview it first with `-WhatIf`:
+## The PowerShell script
+
+`powershell/New-LabUsers.ps1` creates accounts from a CSV file. It's meant for a real Windows domain controller, or a PC with the Active Directory tools. So far it has only been tested with stand-in commands, so run it with `-WhatIf` first to see what it would do:
 
 ```powershell
 .\New-LabUsers.ps1 -Path .\new-starters.csv -OrganizationalUnit "OU=Staff,DC=corp,DC=lab,DC=test" -WhatIf
@@ -101,6 +93,6 @@ This is a training lab with a published password. It only listens on your own co
 cd portal && pip install -r requirements.txt pytest && PYTHONPATH=. pytest
 ```
 
-`python3 scripts/smoke.py` tests the running lab from start to finish. It solves tickets 1 to 7, so use it on a fresh lab and reset afterwards.
+`python3 scripts/smoke.py` tests the whole lab while it's running. It solves tickets 1 to 7 for you, so reset the lab afterwards if you want to do them yourself.
 
-The bundled Atkinson Hyperlegible font has [its own license](portal/app/static/FONT-LICENSE.txt).
+The font is Atkinson Hyperlegible, which comes with [its own license](portal/app/static/FONT-LICENSE.txt).

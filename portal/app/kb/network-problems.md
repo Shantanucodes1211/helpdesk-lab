@@ -1,13 +1,17 @@
 # Find a network, Wi-Fi or VPN problem
 
-Work outwards and stop at the first step that fails.
+Start at the computer and work outwards. The first step that fails tells you where to look.
 
-1. `ipconfig /all` shows the address. One starting with 169.254 means the computer got none from DHCP.
-2. `ping 127.0.0.1` tests the computer itself.
-3. Ping the default gateway to test the local network.
-4. `ping 1.1.1.1` tests the internet connection.
-5. `nslookup example.com` tests DNS. If step 4 works and this fails, the problem is name lookup.
+1. Run `ipconfig /all`. An address starting with 169.254 means the computer never got one from DHCP.
+2. Run `ping 127.0.0.1` to check the computer's own networking.
+3. Ping the default gateway to check the local network.
+4. Run `ping 1.1.1.1` to check the internet connection.
+5. Run `nslookup example.com` to check DNS. If step 4 worked and this doesn't, it's a DNS problem.
 
-**Wi-Fi drops in one room:** compare signal strength there and at a desk that works. Look for a distant access point, a crowded channel or a device that clings to a far one.
+## Wi-Fi drops in one room
 
-**VPN connects but shared drives don't open:** try the server by IP address. If that works, the VPN isn't handing out the company's DNS server. If it doesn't, check the route, the firewall and the person's VPN group.
+Compare the signal there with a desk where it works. The access point may be too far away or on a crowded channel. Some laptops also hang on to a distant access point when there's a closer one.
+
+## The VPN connects but shared drives don't open
+
+Try the file server by its IP address. If that works, the VPN isn't giving out the company's DNS server. If it doesn't, look at the route, the firewall and whether the person is in the VPN group.
