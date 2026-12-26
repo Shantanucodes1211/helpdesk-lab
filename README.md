@@ -13,7 +13,7 @@ I built it with help from AI.
 Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) first (on Linux, Docker Engine with Compose is fine). Then:
 
 ```bash
-git clone REPO_URL
+git clone https://github.com/Shantanucodes1211/helpdesk-lab.git
 cd helpdesk-lab
 docker compose up -d --build --wait
 ```
